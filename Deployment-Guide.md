@@ -33,17 +33,17 @@ Register one Azure AD applications in your tenant's directory: for the bot and t
 
 5. Leave the "Redirect URL" field blank.
 
-	[[/Images/multitenant_app_creation.png|Multi-tenant application registration]]
+	[[/Images/multitenant_app_creation.PNG | Multi-tenant application registration]]
 
 6. Click on the "Register" button.
 
 7. When the app is registered, you'll be taken to the app's "Overview" page. Copy the **Application (client) ID**; we will need it later. Verify that the "Supported account types" is set to **Multiple organizations**.
 
-	[[/Images/MultitenantAppOverview.png|App regisrations page overview]]
+	[[/Images/MultitenantAppOverview.PNG|App regisrations page overview]]
 
 8. On the side rail in the Manage section, navigate to the "Certificates & secrets" section. In the Client secrets section, click on "+ New client secret". Add a description for the secret and select Expires as "Never". Click "Add".
 
-	[[/Images/multitenant_app_secret.png|App secret registration screen]]
+	[[/Images/multitenant_app_secret.PNG|App secret registration screen]]
  
 9. Once the client secret is created, copy its **Value**, please take a note of the secret as it will be required later.
 
@@ -96,7 +96,7 @@ Make sure that the values are copied as-is, with no extra spaces. The template c
 
 	> NOTE: If you plan to use a custom domain name instead of relying on Azure Front Door, read the instructions [here](https://github.com/OfficeDev/microsoft-teams-apps-employeetraining/wiki/Custom-domain-option) first. The app is not supported on iOS devices with Azure Front Door. Please use custom domain for the app to work on iOS devices.
 
- 8. Click on "Review + create" to start the deployment.It will validate the parameters provided in the template. Once the validation is passed, click on create to start the deployment.
+ 8. Click on "Review + create" to start the deployment. It will validate the parameters provided in the template. Once the validation is passed, click on create to start the deployment.
 
  9. Wait for the deployment to finish. You can check the progress of the deployment from the "Notifications" pane of the Azure Portal. It can take more than 30 minutes for the deployment to finish.
 
@@ -117,16 +117,16 @@ appDomain
 5. Select 'Accounts in any organizational directory (Any Azure AD directory - Multitenant)' under Supported account types and click "+Add a platform".
 
 6. On the flyout menu, Select "Web"
-	[[/Images/RedirectUrlMenu.png|Redirect URL menu screen]]
+	[[/Images/RedirectUrlMenu.PNG|Redirect URL menu screen]]
 
 7. Add `https://[baseresourcename].azurefd.net/signin-simple-end` under Redirect URLs and click Configure button. For e.g. https://employeetraining.azurefd.net/signin-simple-end
-	[[/Images/RedirectUrlConfiguration.png|Redirect URL configuration]]
+	[[/Images/RedirectUrlConfiguration.PNG|Redirect URL configuration]]
 
 8. Once the flyout menu close, scroll bottom to section 'Implicit Grant' and select check boxes "Access tokens" and "ID tokens" and click "Save" at the top bar.
-	[[/Images/ImplicitGrant.png|Access token implict grant permission section]]
+	[[/Images/ImplicitGrant.PNG|Access token implict grant permission section]]
 
 9. Under left menu, select **Expose an API** under **Manage**.
-	[[/Images/ExposeAnApiMenu.png|Expose an API menu section screen]]
+	[[/Images/ExposeAnApiMenu.PNG|Expose an API menu section screen]]
 
 10. Select the **Set** link to generate the Application ID URI in the form of `api://{BotID}`. Insert your fully qualified domain name (with a forward slash "/" appended to the end) between the double forward slashes and the GUID. The entire ID should have the form of: `api://[baseresourcename].azurefd.net/{botid}`
 
@@ -209,7 +209,8 @@ Create two Teams app packages: one for end-users to install personally, and one 
 
 - Name this package employeetraining-enduser.zip, so you know that this is the app for end-users.
 - Make sure that the 3 files are the top level of the ZIP package, with no nested folders.
-	[[/Images/manifest-Files-UI.png|Manifest files in explorer]]
+
+[[/Images/manifest-Files-UI.PNG|Manifest files in explorer]]
 
 8. Rename the manifest.json file to manifest_enduser.json for reusing the file.
 
