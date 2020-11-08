@@ -1,7 +1,6 @@
 Employee Training app enables organizations to easily publish and distribute new events to targeted groups, keep track of interests for capacity planning, and send updates or reminders. With reminders, attendees stay updated about registered events, indicate interest, and can ask questions to organizers. 
 
-
-![Solution Overview](/Images/ArchitectureDiagram.png)
+[[/Images/ArchitectureDiagram.png|Solution Overview]]
 
 **Employee Training App:** This is a web application built using the [Bot Framework SDK v4 for .NET](https://docs.microsoft.com/en-us/azure/bot-service/bot-service-overview-introduction?view=azure-bot-service-4.0) and [ASP.NET Core 3.1](https://docs.microsoft.com/en-us/aspnet/core/?view=aspnetcore-3.1). Employee Training app will work in personal scope for end users and team scope for L&D team. End users will have tabs for all events & registered events, and Messaging Extension to share public & private events. L&D team will have tab to view details of all the created events and a bot to create new event. 
 

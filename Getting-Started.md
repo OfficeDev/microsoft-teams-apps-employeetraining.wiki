@@ -27,7 +27,7 @@ Step 1 consist of following metadata fields:
 - End time: End time of event
 - Number of occurrences: Number of recurrences of an event.
 
-![Create event - Step 1](/Images/CreateEventStep1.png)
+[[/Images/CreateEventStep1.png|Create event - Step 1]]
 
 Step 2 is used to select audience for an event.
 
@@ -37,7 +37,7 @@ Created event can have any of the following audience types:
 
 - Private event: Event will be visible only to selected users. Event creator can select list of users and contact groups who can register for the event. Further, event can be marked as optional or mandatory for each user.
 
-![Create event - Step 2](/Images/CreateEventStep2.png)
+[[/Images/CreateEventStep2.png|Create event - Step 2]]
 
 ### Discover tab
 - All events: All public events and private events created for logged-in user are shown in tiles. 
@@ -45,7 +45,7 @@ Created event can have any of the following audience types:
 - Registered events: All events for which user is registered are shown.
 - Completed events: All events which are completed by user are shown.
 
-![Discover tab](/Images/DiscoverTab.png)
+[[/Images/DiscoverTab.png|Discover tab]]
 
 ### Export event details
 All event details including registered user names will be exported in csv format.

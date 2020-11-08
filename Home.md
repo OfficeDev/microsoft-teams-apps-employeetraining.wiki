@@ -1,6 +1,6 @@
 ## Employee Training App Template
 
-| [Solution overview](/wiki/Solution-Overview.md) | [Deployment guide](/wiki/Deployment-Guide.md) |
+| [Solution overview](https://github.com/OfficeDev/microsoft-teams-apps-employeetraining/wiki/Solution-Overview) | [Deployment guide](https://github.com/OfficeDev/microsoft-teams-apps-employeetraining/wiki/Deployment-Guide) |
 
 Using the Employee Training app in Microsoft Teams, enables organizers to easily publish and distribute new events to targeted groups, keep track of interests for capacity planning, and send updates or reminders. With reminders, attendees stay updated about registered events, indicate interest, and user can share event details with other co-workers.
 
@@ -22,15 +22,15 @@ The app can be used in the following ways:-
 
 - Export registration details for specific event in csv format
 
-![Create event - Step 1](/Images/CreateEventStep1.png)
+[[/Images/CreateEventStep1.png|Create event - Step 1]]
 
-![Create event - Step 2](/Images/CreateEventStep2.png)
+[[/Images/CreateEventStep2.png|Create event - Step 2]]
 
-![Event preview](/Images/EventPreview.png)
+[[/Images/EventPreview.png|Event preview]]
 
-![Discover tab](/Images/DiscoverTab.png)
+[[/Images/DiscoverTab.png|Discover tab]]
 
-![Manage events tab](/Images/ManageEventsTab.png)
+[[/Images/ManageEventsTab.png|Manage events tab]]
 
 - [Solution overview](https://github.com/OfficeDev/microsoft-teams-apps-employeetraining/wiki/Solution-Overview)
 
