@@ -15,7 +15,7 @@ Employee Training app enables organizations to easily publish and distribute new
 **Azure Search service** 
 - Leveraging querying and indexing capabilities of Azure Search service for faster retrieval of projects as per user demand. It provides robust queries over indexed data which overcomes query limitation of table storage.
 
-**Application Insights:** Application Insights is used for tracking and logging. Details are provided in section [Telemetry](https://github.com/OfficeDev/microsoft-teams-apps-employeetraining/wiki/Telemetry.md).
+**Application Insights:** Application Insights is used for tracking and logging. Details are provided in section [Telemetry](https://github.com/OfficeDev/microsoft-teams-apps-employeetraining/wiki/Telemetry).
 
 **Data stores:** 
  - The web app is using Azure Table Storage and blob storage for data and image storage due to its cost-effective pricing model and providing support for No-SQL data models.

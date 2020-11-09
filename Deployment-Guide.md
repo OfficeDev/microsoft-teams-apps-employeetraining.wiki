@@ -104,6 +104,8 @@ Make sure that the values are copied as-is, with no extra spaces. The template c
 botId
 appDomain
 
+11. Search for created App Service plan in search blade inside Azure portal. App Service plan name will be same as base resource name. Once App Service plan is opened, expand left navigation menu and click on "Scale up (App Service plan)" under Settings. Select S1 pricing tier under Production menu. Click on "Apply".
+
 ## Step 3: Set up authentication for the app
 
 1. Go back to the "App Registrations" page [here](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredApps)

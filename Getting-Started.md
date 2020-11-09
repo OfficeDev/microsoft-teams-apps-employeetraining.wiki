@@ -60,7 +60,7 @@ Notifications will be sent to end-users in personal scope in following scenarios
 - On successful registration of an event
 - When user is auto-registered for an event
 - On event cancellation (to all registered events)
-- For upcoming events before 1 and 7 days (to all registered events)
+- For upcoming events before 1 and 7 days (to all registered users)
 
 ### Messaging Extension
 
