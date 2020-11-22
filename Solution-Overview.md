@@ -27,6 +27,7 @@ Employee Training app enables organizations to easily publish and distribute new
         - Each end user can register for multiple events (1:many) 
         - End user’s basic details will be saved once on bot installation for notification purpose. (1:1) 
         - Team’s basic details will be saved on bot installation (1:1)
+    - Transactions are not supported in Azure Table Storage, and being No-SQL storage, data consistency issues may arise. Though this is handled in application, Azure SQL is recommended.
  - Azure Blob Storage
     - Will provide the file store where event images will be maintained. As per current requirement, there will be only 1 image uploaded per event.
     - Images with same name when uploaded to blob container gets replaced.
