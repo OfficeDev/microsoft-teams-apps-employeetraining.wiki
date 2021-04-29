@@ -199,35 +199,33 @@ Create two Teams app packages: one for end-users to install personally, and one 
 
 3. Change the `<<botId>>` placeholder to your Azure AD application's ID from above. This is the same GUID that you entered in the template under "Bot Client ID".
 
-4. Replace `<appbaseurl>` placeholder with the Azure front door URL created i.e.'https://[BaseResourceName].azurefd.net'. For example if you chose employeetraining then the appbaseurl will be https://employeetraining.azurefd.net.
-
-5. In the "validDomains" section, replace the `<<appDomain>>` with your Bot App Service's domain. This will be `[BaseResourceName].azurefd.net`. For example if you chose "employeetraining" as the base name, change the placeholder to `employeetraining.azurefd.net`.
+4. In the "validDomains" section, replace the `<<appDomain>>` with your Bot App Service's domain. This will be `[BaseResourceName].azurefd.net`. For example if you chose "employeetraining" as the base name, change the placeholder to `employeetraining.azurefd.net`.
 
 > Note : please make sure to not add https:// in valid domains.
 
-6. In the "webApplicationInfo" section, replace the `<<clientId>>` with Client ID of the app created in Step 1. Also replace `api://<<applicationurl>>/<<clientId>>` with following Application URI appended with client id. This will be as follows for example `api://employeetraining.azurefd.net/19c1102a-fffe-46c4-9a85-016bec13e0ab` where employeetraining is the base resource URL used under valid domains and tabs and 19c1102a-fffe-46c4-9a85-016bec13e0ab is the client id.
+5. In the "webApplicationInfo" section, replace the `<<clientId>>` with Client ID of the app created in Step 1. Also replace `api://<<applicationurl>>/<<clientId>>` with following Application URI appended with client id. This will be as follows for example `api://employeetraining.azurefd.net/19c1102a-fffe-46c4-9a85-016bec13e0ab` where employeetraining is the base resource URL used under valid domains and tabs and 19c1102a-fffe-46c4-9a85-016bec13e0ab is the client id.
 
-7. Create a ZIP package with the 'en-US.json', `manifest.json`, `color.png` and `outline.png`. The two image files are the icons for your app in Teams.
+6. Create a ZIP package with the 'en-US.json', `manifest.json`, `color.png` and `outline.png`. The two image files are the icons for your app in Teams.
 
 - Name this package employeetraining-enduser.zip, so you know that this is the app for end-users.
 - Make sure that the 4 files are the top level of the ZIP package, with no nested folders.
 
 [[/Images/manifest-Files-UI.PNG|Manifest files in explorer]]
 
-8. Rename the manifest.json file to manifest_enduser.json for reusing the file.
+7. Rename the manifest.json file to manifest_enduser.json for reusing the file.
 
-9. Open the Manifest\manifest_lnd.json file in a text editor.
+8. Open the Manifest\manifest_lnd.json file in a text editor.
 
-10. Repeat the steps from 2 to 6 to replace all the placeholders in the file.
+9. Repeat the steps from 2 to 6 to replace all the placeholders in the file.
 
-11. Save and Rename manifest_lnd.json file to a file named manifest.json.
+10. Save and Rename manifest_lnd.json file to a file named manifest.json.
 
-12. Create a ZIP package with the manifest.json,color.png, and outline.png. The two image files are the icons for your app in Teams.
+11. Create a ZIP package with the manifest.json,color.png, and outline.png. The two image files are the icons for your app in Teams.
 
 - Name this package employeetraining-lnd.zip, so you know that this is the app for end-users.
 - Make sure that the 4 files are the top level of the ZIP package, with no nested folders.
 
-13. Rename the manifest.json file to manifest_lnd.json for reusing the file.
+12. Rename the manifest.json file to manifest_lnd.json for reusing the file.
 
 ## Step 5: Run the apps in Microsoft Teams
 
