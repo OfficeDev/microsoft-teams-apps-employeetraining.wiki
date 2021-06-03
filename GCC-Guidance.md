@@ -1,6 +1,6 @@
 # How to choose the deployment procedure appropriate for your configuration?
 
-> **Note** : this guide is intended for customers requiring the deployment of Employee Training of Office 365 Governement Community Cloud (aka GCC) only - The standard deployment for Azure AD Commercial tenant is located [here](https://github.com/OfficeDev/microsoft-teams-apps-employeetraining/wiki/Deployment-Guide) 
+> **Note** : This guide is intended for customers requiring the deployment of Employee Training of Office 365 Governement Community Cloud (aka GCC) only - The standard deployment for Azure AD Commercial tenant is located [here](https://github.com/OfficeDev/microsoft-teams-apps-employeetraining/wiki/Deployment-Guide) 
 
 Microsoft provides different cloud offering across Office 365, Azure or the Power Platform to meet customers compliance and regulation requirements. While the global Office 365 and Azure flavors, referred as “Commercial” cloud, are the default and most used environments, customers can choose other alternatives that we’ll refer as Microsoft Cloud for Government.
 
@@ -8,7 +8,7 @@ Microsoft Cloud for Government provides a comprehensive cloud platform designed 
 
 Depending on the cloud offerings that are used, there are differences to consider in terms of service availability and URLs to access and manage those services. Here is a global representation of these different configuration across Office 365, Azure and Power Platform for Commercial and US Gov cloud offerings. 
 
- [[/Images/GCCHigh1.PNG|GCCHigh1]]
+ [[/Images/GCCHigh1.png|GCCHigh1]]
 
 If you need more information on these offerings for US Sovereign Cloud, please refer to the following article - https://aka.ms/AA632wo 
 
@@ -87,14 +87,10 @@ Save this value as the result for Check 3
 |O365 GCC|Azure Government|Multi|Yes|Hybrid|
 |O365 GCC-H/DoD|Any|Any|Not Supported|Not Available (4)|
 
-(1)	Use the standard deployment procedure – Pay attention to the tenantID provided in the input parameters of the ARM template: you should change the default value (the Azure AD linked to your Azure subscription) to the Azure AD tenantID where your O365 users and services are located.
-
-(2)	Use the standard deployment procedure – Microsoft Teams admin portal for GCC now supports “Manage Apps” as well as “App setup policies” – Also, Teams for GCC now supports “Message Extensions” so there is nothing specific to do to deploy on O365 GCC compared to O365 Commercial with Azure Commercial.
-
-(3)	By design, O365 GCC and Azure Gov are connected to different Azure AD tenants – It’s not possible to be in a single tenant configuration with this setup.
-
-(4)	Most the Microsoft App templates rely on the Azure Bot Service to enable bot / Message Extensions in Teams. Microsoft Teams channel is not yet enabled for Azure Bot Service on Azure Government.
-
+1. Use the standard deployment procedure – Pay attention to the tenantID provided in the input parameters of the ARM template: you should change the default value (the Azure AD linked to your Azure subscription) to the Azure AD tenantID where your O365 users and services are located.
+2. Use the standard deployment procedure – Microsoft Teams admin portal for GCC now supports “Manage Apps” as well as “App setup policies” – Also, Teams for GCC now supports “Message Extensions” so there is nothing specific to do to deploy on O365 GCC compared to O365 Commercial with Azure Commercial.
+3. By design, O365 GCC and Azure Gov are connected to different Azure AD tenants – It’s not possible to be in a single tenant configuration with this setup.
+4. Most the Microsoft App templates rely on the Azure Bot Service to enable bot / Message Extensions in Teams. Microsoft Teams channel is not yet enabled for Azure Bot Service on Azure Government.
 Before deploying a Teams app template to your Azure Government subscription, make sure that all the required services and pre-requisites are met. This means that the list of required Azure services are available and registered on the targeted region. This page explains how to verify that a resource provider is available and how to register it for your subscription -
 
 [Resource providers and resource types - Azure Resource Manager | Microsoft Docs](https://docs.microsoft.com/en-us/azure/azure-resource-manager/management/resource-providers-and-types)
@@ -108,34 +104,28 @@ Before deploying a Teams app template to your Azure Government subscription, mak
 |O365 GCC-H|Power Platform GCC-H|Yes|Standard (5) (6)
 |O365 DoD|Power Platform DoD|Not Supported|Not Available (7)
 
-
-(5)	Use the standard deployment procedure – Depending on the pre-requisites and services used on the Power Platform, some Teams app template may not be available for O365 GCC/GCC-H. A complete list of O365 and Power Platform services available on Office 365 Gov and service plan is available here -
+5. Use the standard deployment procedure – Depending on the pre-requisites and services used on the Power Platform, some Teams app template may not be available for O365 GCC/GCC-H. A complete list of O365 and Power Platform services available on Office 365 Gov and service plan is available here -
 
 [Office 365 US Government - Service Descriptions | Microsoft Docs](https://docs.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/office-365-us-government/office-365-us-government)
 
-(6)	For Teams app templates that require Dataverse for Teams in GCC/GCC-H, you will need an additional stand-alone license for Power Apps. This is a current limit.
+6. For Teams app templates that require Dataverse for Teams in GCC/GCC-H, you will need an additional stand-alone license for Power Apps. This is a current limit.
+7. Power Platform is not available on O365 DoD and is therefore out of scope.	
 
-(7)	Power Platform is not available on O365 DoD and is therefore out of scope.	
-
- 
 # What is “hybrid deployment”?
 
 In this setup, the Office 365 users and Microsoft Teams service are hosted in a different Azure AD tenant as the Azure resources. Also, both O365 and Azure use a Government Cloud:
-
-*	Office 365 with a GCC Azure AD tenant 
-*	Azure Government (https://portal.azure.us) associated to its GCC-H Azure AD tenant
+- Office 365 with a GCC Azure AD tenant 
+- Azure Government (https://portal.azure.us) associated to its GCC-H Azure AD tenant
 
 To register a bot as an application in Microsoft Teams, the bot needs to be registered on the Azure Bot Service. This Azure Bot Service also needs to be deployed on an Azure subscription that is linked to the Azure AD tenant where your O365 users and Microsoft Teams service are. This is what we call the hybrid deployment.
 
 Here is a high-level representation for the hybrid deployment.
 
-  [[/Images/GCCHigh2.PNG|GCCHigh2]]
+  [[/Images/GCCHigh2.png|GCCHigh2]]
 
 The hybrid deployment guide considers these multiple Azure subscriptions and Azure AD tenant. It also details the sequence and order of deployment of these resources.
 
 **Note** : Azure Bot Service is only here to register your application as a bot in your Microsoft Teams environment. It is also used to activate SSO when needed, using the same Azure AD tenant where your O365 users are. There is no conversation data or attachments that transit via the Azure Bot Service deployed on Azure Commercial: all communications are in direct transit (https) between your Microsoft Teams service in GCC and the application bot hosted on Azure Government.
-
-
 
 # Deployment in O365 GCC tenant and Azure Commercial subscription
 
@@ -150,22 +140,16 @@ For hybrid deployment, follow these deployment guide steps.
 To begin, you will need:  
 
  - An Azure Governement subscription where you can create the following resources:  
-
  	- App Service 
-
  	- App Service plan
-
  	- Storage account
-
  	- Search service
-
  	- Application Insights
-* An Azure Commercial subscription where you can create the following resources:  
-    * Bot Channels Registration
-
+- An Azure Commercial subscription where you can create the following resources:  
+    - Bot Channels Registration
  - A copy of the Employee Training app GitHub [repo](https://github.com/OfficeDev/microsoft-teams-apps-employeetraining)
  
- # Deployment Steps for hybrid mode
+ # Deployment steps for hybrid mode
 
 ## Step 1: Register Azure AD application
 
@@ -210,13 +194,13 @@ We recommend that you copy these values into a text file, using an application l
 
  1. Click on the "Deploy to Azure" button below.
 
-    [![Deploy to Azure](https://camo.githubusercontent.com/8305b5cc13691600fbda2c857999c4153bee5e43/68747470733a2f2f617a7572656465706c6f792e6e65742f6465706c6f79627574746f6e2e706e67)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FOfficeDev%2Fmicrosoft-teams-apps-employeetraining%2Fmaster%2FDeployment%2Fazuredeploy.json)
+    [![Deploy to Azure](https://camo.githubusercontent.com/8305b5cc13691600fbda2c857999c4153bee5e43/68747470733a2f2f617a7572656465706c6f792e6e65742f6465706c6f79627574746f6e2e706e67)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FOfficeDev%2Fmicrosoft-teams-apps-employeetraining%2Fmain%2FDeployment%2FGCC%2Fbotazuredeploy.json)
 
 2. When prompted, log in to your **Azure Commercial subscription**.
 
- 3. Azure will create a "Custom deployment" based on the ARM template and ask you to fill in the template parameters.
+3. Azure will create a "Custom deployment" based on the ARM template and ask you to fill in the template parameters.
 
- 4. Select a subscription and resource group.
+4. Select a subscription and resource group.
 	- We recommend creating a new Resource group.
 
 	- The Resource group location MUST be in a datacenter that supports: Application Insights, Storage Account, Search service. For an up-to-date list, click [here](https://azure.microsoft.com/en-us/global-infrastructure/services/?products=functions,cognitive-services,search,monitor), and select a region where the following services are available:
@@ -227,7 +211,7 @@ We recommend that you copy these values into a text file, using an application l
 
  5. Enter a "Base Resource Name", which the template uses to generate names for the other resources.
 
-	- The app service names `[Base Resource Name]` must be available. For example, if you select `employeetraining` as the base name, the name `employeetraining` must be available (not taken); otherwise, the deployment will fail with a Conflict error.
+	- The App Service name `[Base Resource Name]` must be available. For example, if you select `employeetraining` as the base name, the name `employeetraining` must be available (not taken); otherwise, the deployment will fail with a Conflict error.
 
 	- Remember the base resource name that you selected. We will need it later.
 
@@ -259,7 +243,7 @@ Make sure that the values are copied as-is, with no extra spaces. The template c
 
  1. Click on the "Deploy to Azure" button below.
 
-    [![Deploy to Azure](https://camo.githubusercontent.com/8305b5cc13691600fbda2c857999c4153bee5e43/68747470733a2f2f617a7572656465706c6f792e6e65742f6465706c6f79627574746f6e2e706e67)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FOfficeDev%2Fmicrosoft-teams-apps-employeetraining%2Fmaster%2FDeployment%2Fazuredeploy.json)
+    [![Deploy to Azure](https://camo.githubusercontent.com/8305b5cc13691600fbda2c857999c4153bee5e43/68747470733a2f2f617a7572656465706c6f792e6e65742f6465706c6f79627574746f6e2e706e67)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FOfficeDev%2Fmicrosoft-teams-apps-employeetraining%2Fmain%2FDeployment%2FGCC%2Fotherresourcesazuredeploy.json)
 
  2. When prompted, log in to your **Azure Government subscription**.
 
