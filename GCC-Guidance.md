@@ -153,7 +153,7 @@ To begin, you will need:
 
 ## Step 1: Register Azure AD application
 
-Register two Azure AD application in directory where the Team's users are homed (Office 365 GCC + Azure Commercial):  one for author bot, and another for user bot.
+Register an Azure AD application in directory where the Team's users are homed (Office 365 GCC + Azure Commercial).
 
 1. Log in to the Azure Portal for your Azure Commerical subscription, and go to the "App registrations" blade [here](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredApps).
 Verify that you are on the same Azure AD tenant than your O365 users and where Microsoft Teams is deployed.
