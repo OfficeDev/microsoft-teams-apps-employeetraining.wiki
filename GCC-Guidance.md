@@ -1,6 +1,6 @@
 # How to choose the deployment procedure appropriate for your configuration?
 
-> **Note** : This guide is intended for customers requiring the deployment of Employee Training of Office 365 Governement Community Cloud (aka GCC) only - The standard deployment for Azure AD Commercial tenant is located [here](https://github.com/OfficeDev/microsoft-teams-apps-employeetraining/wiki/Deployment-Guide) 
+> **Note** : This guide is intended for customers requiring the deployment of Employee Training of Office 365 Government Community Cloud (aka GCC) only - The standard deployment for Azure AD Commercial tenant is located [here](https://github.com/OfficeDev/microsoft-teams-apps-employeetraining/wiki/Deployment-Guide) 
 
 Microsoft provides different cloud offering across Office 365, Azure or the Power Platform to meet customers compliance and regulation requirements. While the global Office 365 and Azure flavors, referred as “Commercial” cloud, are the default and most used environments, customers can choose other alternatives that we’ll refer as Microsoft Cloud for Government.
 
@@ -139,7 +139,7 @@ For hybrid deployment, follow these deployment guide steps.
 
 To begin, you will need:  
 
- - An Azure Governement subscription where you can create the following resources:  
+ - An Azure Government subscription where you can create the following resources:  
  	- App Service 
  	- App Service plan
  	- Storage account
@@ -153,9 +153,9 @@ To begin, you will need:
 
 ## Step 1: Register Azure AD application
 
-Register an Azure AD application in directory where the Team's users are homed (Office 365 GCC + Azure Commercial).
+Register one Azure AD application in directory where the Team's users are homed (Office 365 GCC + Azure Commercial): for the bot and tab app authentication.
 
-1. Log in to the Azure Portal for your Azure Commerical subscription, and go to the "App registrations" blade [here](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredApps).
+1. Log in to the Azure Portal for your Azure Commercial subscription, and go to the "App registrations" blade [here](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredApps).
 Verify that you are on the same Azure AD tenant than your O365 users and where Microsoft Teams is deployed.
 
 2. Click on "New registration", and create an Azure AD application.
@@ -172,7 +172,7 @@ Verify that you are on the same Azure AD tenant than your O365 users and where M
 
 7. When the app is registered, you'll be taken to the app's "Overview" page. Copy the **Application (client) ID**; we will need it later. Verify that the "Supported account types" is set to **Multiple organizations**.
 
-	[[/Images/MultitenantAppOverview.PNG|App regisrations page overview]]
+	[[/Images/MultitenantAppOverview.PNG|App registrations page overview]]
 
 8. On the side rail in the Manage section, navigate to the "Certificates & secrets" section. In the Client secrets section, click on "+ New client secret". Add a description for the secret and select Expires as "Never". Click "Add".
 
@@ -190,7 +190,7 @@ At this point you have 3 unique values:
 
 We recommend that you copy these values into a text file, using an application like Notepad. We will need these values later.
 
-## 2: Deploy bots to your Azure Commercial subscription
+## 2: Deploy bot to your Azure Commercial subscription
 
  1. Click on the "Deploy to Azure" button below.
 
@@ -203,11 +203,7 @@ We recommend that you copy these values into a text file, using an application l
 4. Select a subscription and resource group.
 	- We recommend creating a new Resource group.
 
-	- The Resource group location MUST be in a datacenter that supports: Application Insights, Storage Account, Search service. For an up-to-date list, click [here](https://azure.microsoft.com/en-us/global-infrastructure/services/?products=functions,cognitive-services,search,monitor), and select a region where the following services are available:
-
-	- Application Insights
-
-	- Search service
+	- The Resource group location MUST be in a datacenter that supports Application Insights.
 
  5. Enter a "Base Resource Name", which the template uses to generate names for the other resources.
 
@@ -230,7 +226,9 @@ Make sure that the values are copied as-is, with no extra spaces. The template c
 
  9. Wait for the deployment to finish. You can check the progress of the deployment from the "Notifications" pane of the Azure Portal. It can take more than 10 minutes for the deployment to finish.
 
-10. After the deployment is successful, open the deployment details blade and click on "Outputs" option visible in the navigation menu on the left and note down the mentioned values below. We will need them later in the deployment process. botId and appDomain
+10. After the deployment is successful, open the deployment details blade and click on "Outputs" option visible in the navigation menu on the left and note down the mentioned values below. We will need them later in the deployment process. 
+- botId 
+- appDomain
 
 11. Click on Bot Service created by ARM template. Name of Bot Service will be base resource name which was provided earlier.
 
