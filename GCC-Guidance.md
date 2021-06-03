@@ -190,7 +190,7 @@ At this point you have 3 unique values:
 
 We recommend that you copy these values into a text file, using an application like Notepad. We will need these values later.
 
-## 2: Deploy bot to your Azure Commercial subscription
+## Step 2: Deploy bot to your Azure Commercial subscription
 
  1. Click on the "Deploy to Azure" button below.
 
@@ -358,7 +358,7 @@ Click on “Add Permissions” to commit your changes.
 This step covers the Teams application package creation for teams scope and make it ready to install in Teams.
 Create two Teams app packages: one for end-users to install personally, and one to be installed to the Learning and Development team.
 
-1. Open the `Manifest\manifest.json` file in a text editor.
+1. Open the `Manifest\End user\manifest.json` file in a text editor.
 
 2. Change the placeholder fields in the manifest to values appropriate for your organization.
 
@@ -380,29 +380,25 @@ Create two Teams app packages: one for end-users to install personally, and one 
 
 6. In the "webApplicationInfo" section, replace the `<<clientId>>` with Client ID of the app created in Step 1. Also replace `api://<<applicationurl>>/<<clientId>>` with following Application URI appended with client id. This will be as follows for example `api://employeetraining.azurewebsites.us/19c1102a-fffe-46c4-9a85-016bec13e0ab` where employeetraining is the base resource URL used under valid domains and tabs and 19c1102a-fffe-46c4-9a85-016bec13e0ab is the client id.
 
-7. Create a ZIP package with the `manifest.json`,`color.png`, and `outline.png`. The two image files are the icons for your app in Teams.
+7. Create a ZIP package with the `manifest.json`, `en-US.json`, `color.png`, and `outline.png`. The two image files are the icons for your app in Teams.
 
 - Name this package employeetraining-enduser.zip, so you know that this is the app for end-users.
-- Make sure that the 3 files are the top level of the ZIP package, with no nested folders.
+- Make sure that the 4 files are the top level of the ZIP package, with no nested folders.
 
 	[[/Images/manifest-Files-UI.PNG|Manifest files in explorer]] 
 
 8. Rename the manifest.json file to manifest_enduser.json for reusing the file.
 
-9. Open the Manifest\manifest_lnd.json file in a text editor.
+9. Open the Manifest\LnD team\manifest.json file in a text editor.
 
 10. Repeat the steps from 2 to 6 to replace all the placeholders in the file.
 
-11. Save and Rename manifest_lnd.json file to a file named manifest.json.
-
-12. Create a ZIP package with the `manifest.json`,`color.png`, and `outline.png`. The two image files are the icons for your app in Teams.
+11. Create a ZIP package with the `manifest.json`, `en-US.json`, `color.png`, and `outline.png`. The two image files are the icons for your app in Teams.
 
 - Name this package employeetraining-lnd.zip, so you know that this is the app for end-users.
-- Make sure that the 3 files are the top level of the ZIP package, with no nested folders.
+- Make sure that the 4 files are the top level of the ZIP package, with no nested folders.
 
-13. Rename the manifest.json file to manifest_lnd.json for reusing the file.
-
-## Step 5: Run the apps in Microsoft Teams
+## Step 6: Run the apps in Microsoft Teams
 
 1. If your tenant has side loading apps enabled, you can install your app by following the instructions [here](https://docs.microsoft.com/en-us/microsoftteams/platform/concepts/apps/apps-upload#load-your-package-into-teams)
 
