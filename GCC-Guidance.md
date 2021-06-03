@@ -166,17 +166,17 @@ Verify that you are on the same Azure AD tenant than your O365 users and where M
 
 5. Leave the "Redirect URL" field blank.
 
-	![Multi-tenant application registration](/wiki/Images/multitenant_app_creation.PNG)
+	[[/Images/multitenant_app_creation.PNG | Multi-tenant application registration]]
 
 6. Click on the "Register" button.
 
 7. When the app is registered, you'll be taken to the app's "Overview" page. Copy the **Application (client) ID**; we will need it later. Verify that the "Supported account types" is set to **Multiple organizations**.
 
-	![App regisrations page overview](/wiki/Images/MultitenantAppOverview.PNG)
+	[[/Images/MultitenantAppOverview.PNG|App regisrations page overview]]
 
 8. On the side rail in the Manage section, navigate to the "Certificates & secrets" section. In the Client secrets section, click on "+ New client secret". Add a description for the secret and select Expires as "Never". Click "Add".
 
-	![App secret registration screen](/wiki/Images/multitenant_app_secret.PNG)
+	[[/Images/multitenant_app_secret.PNG|App secret registration screen]]
  
 9. Once the client secret is created, copy its **Value**, please take a note of the secret as it will be required later.
 
@@ -292,18 +292,18 @@ Make sure that the values are copied as-is, with no extra spaces. The template c
 5. Select 'Accounts in any organizational directory (Any Azure AD directory - Multitenant)' under Supported account types and click "+Add a platform".
 
 6. On the flyout menu, Select "Web"
-	![Redirect URL menu screen](/wiki/Images/RedirectUrlMenu.png)
+	[[/Images/RedirectUrlMenu.PNG|Redirect URL menu screen]]
 
 7. Add `https://[baseresourcename].azurewebsites.us/signin-simple-end` under Redirect URLs and click Configure button. For e.g. https://employeetraining.azurewebsites.us/signin-simple-end
 
-	![Redirect URL configuration](/wiki/Images/RedirectUrlConfiguration.png)
+	[[/Images/RedirectUrlConfiguration.PNG|Redirect URL configuration]]
 
 8. Once the flyout menu closed, scroll bottom to section 'Implicit Grant' and select check boxes "Access tokens" and "ID tokens" and click "Save" at the top bar.
-	![Access token implict grant permission section](/wiki/Images/ImplicitGrant.png) 
+	[[/Images/ImplicitGrant.PNG|Access token implict grant permission section]] 
 
 9. Under left menu, select **Expose an API** under **Manage**.
 
-	![Expose an API menu section screen](/wiki/Images/ExposeAnApiMenu.PNG)
+	[[/Images/ExposeAnApiMenu.PNG|Expose an API menu section screen]]
 
 10. Select the **Set** link to generate the Application ID URI in the form of `api://{BotID}`. Insert your fully qualified domain name (with a forward slash "/" appended to the end) between the double forward slashes and the GUID. The entire ID should have the form of: `api://[baseresourcename].azurewebsites.us/{botid}`
 
@@ -387,7 +387,7 @@ Create two Teams app packages: one for end-users to install personally, and one 
 - Name this package employeetraining-enduser.zip, so you know that this is the app for end-users.
 - Make sure that the 3 files are the top level of the ZIP package, with no nested folders.
 
-	![Manifest files in explorer](/wiki/Images/manifest-Files-UI.PNG) 
+	[[/Images/manifest-Files-UI.PNG|Manifest files in explorer]] 
 
 8. Rename the manifest.json file to manifest_enduser.json for reusing the file.
 
