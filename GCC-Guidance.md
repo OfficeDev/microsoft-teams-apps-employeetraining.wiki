@@ -194,7 +194,7 @@ We recommend that you copy these values into a text file, using an application l
 
  1. Click on the "Deploy to Azure" button below.
 
-    [![Deploy to Azure](https://camo.githubusercontent.com/8305b5cc13691600fbda2c857999c4153bee5e43/68747470733a2f2f617a7572656465706c6f792e6e65742f6465706c6f79627574746f6e2e706e67)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FOfficeDev%2Fmicrosoft-teams-apps-employeetraining%2Fmain%2FDeployment%2FGCC%2Fbotazuredeploy.json)
+[![Deploy to Azure](https://camo.githubusercontent.com/8305b5cc13691600fbda2c857999c4153bee5e43/68747470733a2f2f617a7572656465706c6f792e6e65742f6465706c6f79627574746f6e2e706e67)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FOfficeDev%2Fmicrosoft-teams-apps-employeetraining%2Fmain%2FDeployment%2FGCC%2Fbotazuredeploy.json)
 
 2. When prompted, log in to your **Azure Commercial subscription**.
 
@@ -205,26 +205,24 @@ We recommend that you copy these values into a text file, using an application l
 
 	- The Resource group location MUST be in a datacenter that supports Application Insights.
 
- 5. Enter a "Base Resource Name", which the template uses to generate names for the other resources.
+5. Enter a "Base Resource Name", which the template uses to generate names for the other resources.
 
 	- The App Service name `[Base Resource Name]` must be available. For example, if you select `employeetraining` as the base name, the name `employeetraining` must be available (not taken); otherwise, the deployment will fail with a Conflict error.
 
 	- Remember the base resource name that you selected. We will need it later.
 
- 6. Fill in the various IDs in the template:
+6. Fill in the various IDs in the template:
 
 	- **Bot client ID**: The application (client) ID registered in Step 1.
 
-	- **Bot client secret**: The client secret registered in Step 1.
-
-        
+	- **Bot client secret**: The client secret registered in Step 1.        
 Make sure that the values are copied as-is, with no extra spaces. The template checks that GUIDs are exactly 36 characters.
 
- 7. If you wish to change the app name, description, and icon from the defaults, modify the corresponding template parameters.
+7. If you wish to change the app name, description, and icon from the defaults, modify the corresponding template parameters.
 
- 8. Click on "Review + create" to start the deployment. It will validate the parameters provided in the template. Once the validation is passed, click on create to start the deployment.
+8. Click on "Review + create" to start the deployment. It will validate the parameters provided in the template. Once the validation is passed, click on create to start the deployment.
 
- 9. Wait for the deployment to finish. You can check the progress of the deployment from the "Notifications" pane of the Azure Portal. It can take more than 10 minutes for the deployment to finish.
+9. Wait for the deployment to finish. You can check the progress of the deployment from the "Notifications" pane of the Azure Portal. It can take more than 10 minutes for the deployment to finish.
 
 10. After the deployment is successful, open the deployment details blade and click on "Outputs" option visible in the navigation menu on the left and note down the mentioned values below. We will need them later in the deployment process. 
 - botId 
@@ -232,7 +230,8 @@ Make sure that the values are copied as-is, with no extra spaces. The template c
 
 11. Click on Bot Service created by ARM template. Name of Bot Service will be base resource name which was provided earlier.
 
-12. Click on Channels in Settings section of Bot Services and click on Microsoft Teams Channel. Inside Messaging section, select "Microsoft Teams for Government" radiobutton. Click on Save button.
+12. Click on Channels in Settings section of Bot Services and click on "Edit" button for Microsoft Teams Channel. Click on Delete Channel.
+13. Once deleted, click on "Configure Microsoft Teams Channel" icon inside "Add a featured Channel". Select "Microsoft Teams for Government" and click on Save.
 
 [[/Images/BotChannelGovernment.PNG|Add channel to bot]]
 
@@ -241,41 +240,33 @@ Make sure that the values are copied as-is, with no extra spaces. The template c
 
  1. Click on the "Deploy to Azure" button below.
 
-    [![Deploy to Azure](https://camo.githubusercontent.com/8305b5cc13691600fbda2c857999c4153bee5e43/68747470733a2f2f617a7572656465706c6f792e6e65742f6465706c6f79627574746f6e2e706e67)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FOfficeDev%2Fmicrosoft-teams-apps-employeetraining%2Fmain%2FDeployment%2FGCC%2Fotherresourcesazuredeploy.json)
+[![Deploy to Azure](https://camo.githubusercontent.com/8305b5cc13691600fbda2c857999c4153bee5e43/68747470733a2f2f617a7572656465706c6f792e6e65742f6465706c6f79627574746f6e2e706e67)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2FOfficeDev%2Fmicrosoft-teams-apps-employeetraining%2Fmain%2FDeployment%2FGCC%2Fotherresourcesazuredeploy.json)
 
- 2. When prompted, log in to your **Azure Government subscription**.
+2. When prompted, log in to your **Azure Government subscription**.
 
- 3. Azure will create a "Custom deployment" based on the ARM template and ask you to fill in the template parameters.
+3. Azure will create a "Custom deployment" based on the ARM template and ask you to fill in the template parameters.
 
- 4. Select a subscription and resource group.
+4. Select a subscription and resource group.
 	- We recommend creating a new Resource group.
-
 	- The Resource group location MUST be in a datacenter that supports: Application Insights, Storage Account, Search service. For an up-to-date list, click [here](https://azure.microsoft.com/en-us/global-infrastructure/services/?products=functions,cognitive-services,search,monitor), and select a region where the following services are available:
-
 	- Application Insights
-
 	- Search service
 
- 5.  Enter and reuse **the same Base Resource Name**, that you gave for bots deployment in your Azure commercial.
-
+5.  Enter and reuse **the same Base Resource Name**, that you gave for bots deployment in your Azure commercial.
 	- The app service names `[Base Resource Name]` must be available. For example, if you select `employeetraining` as the base name, the name `employeetraining` must be available (not taken); otherwise, the deployment will fail with a Conflict error.
 
- 6. Fill in the various IDs in the template:
-
+6. Fill in the various IDs in the template:
 	- **Bot client ID**: The application (client) ID registered in Step 1.
-
 	- **Bot client secret**: The client secret registered in Step 1.
-
 	- **Tenant ID**: The tenant ID registered in Step 1. If your Microsoft Teams tenant is same as Azure subscription tenant, then we would recommend to keep the default values.
 
-        
 Make sure that the values are copied as-is, with no extra spaces. The template checks that GUIDs are exactly 36 characters.
 
- 7. If you wish to change the Git repo Url from the defaults, modify the corresponding template parameters.
+7. If you wish to change the Git repo Url from the defaults, modify the corresponding template parameters.
 
- 8. Click on "Review + create" to start the deployment. It will validate the parameters provided in the template. Once the validation is passed, click on create to start the deployment.
+8. Click on "Review + create" to start the deployment. It will validate the parameters provided in the template. Once the validation is passed, click on create to start the deployment.
 
- 9. Wait for the deployment to finish. You can check the progress of the deployment from the "Notifications" pane of the Azure Portal. It can take more than 20 minutes for the deployment to finish.
+9. Wait for the deployment to finish. You can check the progress of the deployment from the "Notifications" pane of the Azure Portal. It can take more than 20 minutes for the deployment to finish.
 
 ## Step 4: Set up authentication for the app
 
